@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2b3b"/>
+      <stop offset=".52" stop-color="#2d4855"/>
+      <stop offset="1" stop-color="#547a76"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset="1" stop-color="#e9e3cf"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8a5f"/>
+      <stop offset="1" stop-color="#ff5f9e"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#061017" flood-opacity=".5"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".1"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <g opacity=".22" fill="none" stroke="#cdece2" stroke-width="1">
+    <circle cx="140" cy="170" r="220"/>
+    <circle cx="140" cy="170" r="280"/>
+    <circle cx="780" cy="980" r="260"/>
+    <circle cx="780" cy="980" r="330"/>
+  </g>
+  <g transform="translate(126 94) rotate(2 324 500)" filter="url(#shadow)">
+    <rect width="648" height="1010" rx="6" fill="url(#paper)"/>
+    <path d="M0 0h648v62H0Z" fill="url(#accent)"/>
+    <text x="42" y="96" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="3" fill="#a37a62">PERSONAL NOTES · 2026</text>
+    <text x="42" y="152" font-family="Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="-1.5" fill="#23303a">Ideas worth</text>
+    <text x="42" y="195" font-family="Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="-1.5" fill="#23303a">keeping.</text>
+    <rect x="42" y="222" width="96" height="7" rx="3.5" fill="url(#accent)"/>
+    <g font-family="Arial, sans-serif" fill="#52636a" font-size="11">
+      <text x="42" y="274">A quiet place for half-formed thoughts, small</text>
+      <text x="42" y="292">observations and the things I don't want to forget.</text>
+      <text x="42" y="310">No pressure. No perfect sentences.</text>
+    </g>
+    <g transform="translate(42 354)">
+      <text font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#ba8b6e">01 / SLOW MORNINGS</text>
+      <rect y="18" width="564" height="1" fill="#ded7c4"/>
+      <text y="46" font-family="Arial, sans-serif" font-size="13" fill="#26363e">Walk before the phone. Make coffee. Read ten</text>
+      <text y="66" font-family="Arial, sans-serif" font-size="13" fill="#26363e">pages. The day feels longer when it starts</text>
+      <text y="86" font-family="Arial, sans-serif" font-size="13" fill="#26363e">without a screen.</text>
+    </g>
+    <g transform="translate(42 500)">
+      <text font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#ba8b6e">02 / SMALL LISTS</text>
+      <rect y="18" width="564" height="1" fill="#ded7c4"/>
+      <g fill="#26363e" font-family="Arial, sans-serif" font-size="13">
+        <text y="46">— call the framer</text>
+        <text y="70">— book the train tickets</text>
+        <text y="94">— print the good photos</text>
+        <text y="118">— water the plants (again)</text>
+      </g>
+    </g>
+    <g transform="translate(42 690)">
+      <text font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#ba8b6e">03 / A LINE I LIKED</text>
+      <rect y="18" width="564" height="1" fill="#ded7c4"/>
+      <text y="55" font-family="Georgia, serif" font-style="italic" font-size="23" fill="#3d4d54">“Make room for the things</text>
+      <text y="86" font-family="Georgia, serif" font-style="italic" font-size="23" fill="#3d4d54">that make you feel alive.”</text>
+    </g>
+    <g transform="translate(42 900)" opacity=".7">
+      <rect width="564" height="1" fill="#ded7c4"/>
+      <text y="26" font-family="Arial, sans-serif" font-size="9" fill="#8b9b9f">Notes.txt · last edited Nov 9, 2026</text>
+    </g>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".45"/>
+</svg>

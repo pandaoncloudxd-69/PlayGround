@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#0b0912" id="themeColor">
+  <meta name="description" content="SwipeClean is a delightfully fast file cleaner for Android. Swipe to keep or trash, recover for 14 days, and open anything in your favourite app.">
+  <title>SwipeClean — Swipe your files clean</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-glow"></div>
+    <div class="floating-file float-a"><span>JPG</span></div>
+    <div class="floating-file float-b"><span>PDF</span></div>
+    <div class="floating-file float-c"><span>MP4</span></div>
+  </div>
+
+  <div class="page">
+    <aside class="rail" aria-label="About SwipeClean">
+      <div class="rail-brand">
+        <span class="rail-logo">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 15.5c0-2.5 2-4.5 4.5-4.5h13.8c2.4 0 4.2 1.2 5.1 3.2l1 2.3h2.1c1.9 0 3.5 1.6 3.5 3.5v13c0 2.5-2 4.5-4.5 4.5H14.5C12 37.5 10 35.5 10 33V15.5Z" fill="currentColor" opacity=".2"/>
+            <path d="M8 18.5C8 16 10 14 12.5 14h14.8c2 0 3.7 1.2 4.5 3l.8 1.8h3.9c2.5 0 4.5 2 4.5 4.5v13c0 2.5-2 4.5-4.5 4.5H12.5C10 40.8 8 38.8 8 36.3V18.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M17 27.5l4.2 4.2L30.5 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 9l1.2 3.3L38.5 13.5l-3.3 1.2L34 18l-1.2-3.3-3.3-1.2 3.3-1.2L34 9Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>SwipeClean</span>
+        <span class="android-pill"><span class="android-dot"></span>Android</span>
+      </div>
+
+      <div class="rail-copy">
+        <p class="eyebrow">Your gallery, decluttered</p>
+        <h1>Keep the good.<br><em>Swipe the rest.</em></h1>
+        <p class="rail-lead">A ridiculously satisfying file cleaner. Swipe through photos, PDFs, videos and docs — then breathe easy.</p>
+      </div>
+
+      <ul class="rail-features">
+        <li>
+          <span class="feature-icon keep"><svg><use href="#i-check"></use></svg></span>
+          <span><strong>Swipe to decide</strong><small>Right to keep · left to trash</small></span>
+        </li>
+        <li>
+          <span class="feature-icon recover"><svg><use href="#i-clock"></use></svg></span>
+          <span><strong>A 14-day safety net</strong><small>Change your mind, anytime</small></span>
+        </li>
+        <li>
+          <span class="feature-icon open"><svg><use href="#i-external"></use></svg></span>
+          <span><strong>Open with anything</strong><small>Your default apps, one tap away</small></span>
+        </li>
+      </ul>
+
+      <div class="rail-footer">
+        <div class="privacy-seal"><svg><use href="#i-shield"></use></svg></div>
+        <p><strong>Private by design.</strong><br>On-device only. No uploads. No tracking.</p>
+      </div>
+    </aside>
+
+    <div class="device">
+      <div class="device-glare" aria-hidden="true"></div>
+      <div class="app" id="app">
+        <div class="statusbar" aria-hidden="true">
+          <span id="statusTime">9:41</span>
+          <div class="status-icons">
+            <svg viewBox="0 0 20 14" class="signal"><path d="M1 12h2.2V9H1v3Zm4.2 0h2.2V6.5H5.2V12Zm4.2 0h2.2V4H9.4v8Zm4.2 0h2.2V1.5h-2.2V12Z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 18 14" class="wifi"><path d="M9 12.6a1.35 1.35 0 1 0 0-2.7 1.35 1.35 0 0 0 0 2.7Zm-3.2-3.8a4.8 4.8 0 0 1 6.4 0l1.2-1.4a6.7 6.7 0 0 0-8.8 0l1.2 1.4Zm-2.5-3A8.8 8.8 0 0 1 9 3.7c2.1 0 4.1.7 5.7 2.1l1.2-1.4A10.8 10.8 0 0 0 9 1.5c-2.7 0-5.2.9-7.2 2.5l1.5 1.8Z" fill="currentColor"/></svg>
+            <span class="battery"><span class="battery-level"></span></span>
+          </div>
+        </div>
+
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M5.5 10.2c0-1.8 1.4-3.2 3.2-3.2h9.6c1.6 0 2.9.9 3.5 2.2l.5 1.2h1.2c1.4 0 2.5 1.1 2.5 2.5v9.1c0 1.8-1.4 3.2-3.2 3.2H8.7a3.2 3.2 0 0 1-3.2-3.2v-11.8Z" fill="currentColor" opacity=".25"/>
+                <path d="M4 12.8A3.8 3.8 0 0 1 7.8 9h11.7c1.5 0 2.8.9 3.4 2.2l.6 1.3h1.7A2.8 2.8 0 0 1 28 15.3v8.9a3.8 3.8 0 0 1-3.8 3.8H7.8A3.8 3.8 0 0 1 4 24.2V12.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m11 19.2 3 3 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m24 4 .8 2.2L27 7l-2.2.8L24 10l-.8-2.2L21 7l2.2-.8L24 4Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <div class="brand-copy">
+              <h1>SwipeClean</h1>
+              <button class="library-link" id="libraryChip" type="button">
+                <svg class="tiny"><use href="#i-folder"></use></svg>
+                <span id="libraryName">Demo library</span>
+                <span class="dot-sep">·</span>
+                <span id="libraryAction">connect</span>
+                <svg class="tiny chev"><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="trashButton" type="button" aria-label="Open trash">
+              <svg><use href="#i-trash"></use></svg>
+              <span class="badge" id="trashBadge">2</span>
+            </button>
+            <button class="icon-button" id="settingsButton" type="button" aria-label="Open settings">
+              <svg><use href="#i-settings"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="main">
+          <section class="progress-block" aria-live="polite">
+            <div class="progress-row">
+              <p><strong id="leftCount">8</strong> files to review</p>
+              <p class="free-pill"><span id="sizeLeft">2.4 GB</span> to free</p>
+            </div>
+            <div class="progress-track"><span id="progressFill"></span></div>
+          </section>
+
+          <nav class="filters" id="filters" aria-label="Filter files">
+            <button class="filter is-active" type="button" data-filter="all">All <span data-count="all">8</span></button>
+            <button class="filter" type="button" data-filter="photos">Photos <span data-count="photos">3</span></button>
+            <button class="filter" type="button" data-filter="documents">Docs <span data-count="documents">3</span></button>
+            <button class="filter" type="button" data-filter="media">Media <span data-count="media">2</span></button>
+            <button class="filter" type="button" data-filter="other">Other <span data-count="other">0</span></button>
+          </nav>
+
+          <section class="deck" id="deck" aria-label="File cards">
+            <div class="deck-placeholder"></div>
+          </section>
+
+          <section class="action-zone" id="actionZone">
+            <div class="actions">
+              <button class="action-button keep" id="keepButton" type="button" aria-label="Keep this file">
+                <span class="action-icon"><svg><use href="#i-check"></use></svg></span>
+                <span>Keep</span>
+              </button>
+              <button class="action-button delete" id="deleteButton" type="button" aria-label="Move this file to trash">
+                <span class="action-icon"><svg><use href="#i-trash"></use></svg></span>
+                <span>Delete</span>
+              </button>
+              <button class="action-button more" id="moreButton" type="button" aria-label="More options for this file">
+                <span class="action-icon"><svg><use href="#i-more"></use></svg></span>
+                <span>More</span>
+              </button>
+            </div>
+            <div class="details-wrap">
+              <button class="details-trigger" id="detailsButton" type="button" aria-label="Show file details">
+                <svg><use href="#i-chevron-up"></use></svg>
+              </button>
+              <span>File details</span>
+            </div>
+          </section>
+        </main>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">
+          <span class="toast-icon"><svg><use href="#i-check"></use></svg></span>
+          <span class="toast-text" id="toastText"></span>
+          <button class="toast-action" id="toastAction" type="button">Undo</button>
+        </div>
+
+        <div class="scrim" id="scrim" hidden></div>
+
+        <!-- Details popover -->
+        <section class="popover details-pop" id="detailsPop" hidden aria-label="File details">
+          <div class="pop-head">
+            <span class="pop-file-icon" id="detailIcon"><svg><use href="#i-photo"></use></svg></span>
+            <div class="pop-title">
+              <strong id="detailName">File name</strong>
+              <span id="detailType">JPEG image</span>
+            </div>
+            <button class="mini-icon" id="closeDetails" type="button" aria-label="Close details"><svg><use href="#i-close"></use></svg></button>
+          </div>
+          <div class="detail-grid" id="detailGrid"></div>
+          <div class="pop-actions">
+            <button class="soft-button" id="detailOpen" type="button"><svg><use href="#i-external"></use></svg>Open file</button>
+            <button class="soft-button" id="detailOpenWith" type="button"><svg><use href="#i-share"></use></svg>Open with</button>
+          </div>
+          <div class="pop-arrow"></div>
+        </section>
+
+        <!-- Card menu -->
+        <section class="popover menu-pop" id="cardMenu" hidden aria-label="File actions">
+          <div class="menu-head">
+            <span class="menu-dot"></span>
+            <span id="menuFileName">File actions</span>
+          </div>
+          <button type="button" data-menu-action="open"><svg><use href="#i-external"></use></svg><span><strong>Open in default app</strong><small>Tap the file does this too</small></span></button>
+          <button type="button" data-menu-action="openwith"><svg><use href="#i-share"></use></svg><span><strong>Open with…</strong><small>Pick another application</small></span></button>
+          <button type="button" data-menu-action="details"><svg><use href="#i-info"></use></svg><span><strong>File details</strong><small>Size, date, storage &amp; path</small></span></button>
+          <button type="button" data-menu-action="folder"><svg><use href="#i-folder"></use></svg><span><strong>Open containing folder</strong><small>Jump to this file's folder</small></span></button>
+          <div class="pop-arrow arrow-right"></div>
+        </section>
+
+        <!-- Trash screen -->
+        <section class="screen" id="trashScreen" hidden aria-label="Trash">
+          <header class="screen-head">
+            <button class="back-button" id="trashBack" type="button" aria-label="Back"><svg><use href="#i-arrow-left"></use></svg></button>
+            <div class="screen-title">
+              <h2>Trash</h2>
+              <p id="trashSubtitle">2 items · 6.5 MB</p>
+            </div>
+            <button class="text-button danger-text" id="emptyTrashButton" type="button">Empty</button>
+          </header>
+          <div class="screen-body trash-body">
+            <div class="auto-delete-card">
+              <span class="auto-icon"><svg><use href="#i-clock"></use></svg></span>
+              <div class="auto-copy">
+                <strong>Auto-delete after 14 days</strong>
+                <span id="autoDeleteCaption">Off · items stay until you remove them</span>
+              </div>
+              <button class="switch" id="trashAutoToggle" type="button" role="switch" aria-checked="false" aria-label="Auto-delete trash after 14 days"><span></span></button>
+            </div>
+            <div class="trash-tip" id="trashTip">
+              <svg><use href="#i-shield"></use></svg>
+              <span>Deleted files never leave your device. Restore them any time.</span>
+            </div>
+            <div class="trash-list" id="trashList"></div>
+          </div>
+        </section>
+
+        <!-- Settings screen -->
+        <section class="screen" id="settingsScreen" hidden aria-label="Settings">
+          <header class="screen-head">
+            <button class="back-button" id="settingsBack" type="button" aria-label="Back"><svg><use href="#i-arrow-left"></use></svg></button>
+            <div class="screen-title">
+              <h2>Settings</h2>
+              <p>Make SwipeClean yours</p>
+            </div>
+            <span class="head-spacer"></span>
+          </header>
+          <div class="screen-body settings-body">
+            <div class="settings-hero">
+              <span class="hero-mark">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M5.5 10.2c0-1.8 1.4-3.2 3.2-3.2h9.6c1.6 0 2.9.9 3.5 2.2l.5 1.2h1.2c1.4 0 2.5 1.1 2.5 2.5v9.1c0 1.8-1.4 3.2-3.2 3.2H8.7a3.2 3.2 0 0 1-3.2-3.2v-11.8Z" fill="currentColor" opacity=".25"/>
+                  <path d="M4 12.8A3.8 3.8 0 0 1 7.8 9h11.7c1.5 0 2.8.9 3.4 2.2l.6 1.3h1.7A2.8 2.8 0 0 1 28 15.3v8.9a3.8 3.8 0 0 1-3.8 3.8H7.8A3.8 3.8 0 0 1 4 24.2V12.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m11 19.2 3 3 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <strong>SwipeClean</strong>
+                <span>Version 1.0 · On-device</span>
+              </div>
+              <span class="pro-badge">SAF ready</span>
+            </div>
+
+            <div class="settings-group">
+              <div class="group-label">Appearance</div>
+              <div class="theme-segment" id="themeSegment" role="group" aria-label="Theme">
+                <button type="button" data-theme-choice="dark" class="is-active"><svg><use href="#i-moon"></use></svg>Dark</button>
+                <button type="button" data-theme-choice="light"><svg><use href="#i-sun"></use></svg>Light</button>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="group-label">Folder access</div>
+              <button class="folder-setting" id="folderSetting" type="button">
+                <span class="folder-setting-icon"><svg><use href="#i-folder"></use></svg></span>
+                <span class="folder-setting-copy">
+                  <strong id="settingsFolderName">Demo library</strong>
+                  <small id="settingsFolderPath">Sample files · tap to choose a real folder</small>
+                </span>
+                <span class="change-pill">Change</span>
+              </button>
+              <p class="group-note"><svg><use href="#i-lock"></use></svg>Uses Android's Storage Access Framework. Only the folder you pick is readable.</p>
+            </div>
+
+            <div class="settings-group">
+              <div class="setting-row">
+                <span class="setting-icon"><svg><use href="#i-clock"></use></svg></span>
+                <span class="setting-copy"><strong>Auto-delete trash</strong><small>Permanently remove after 14 days</small></span>
+                <button class="switch" id="settingsAutoToggle" type="button" role="switch" aria-checked="false" aria-label="Auto-delete trash after 14 days"><span></span></button>
+              </div>
+            </div>
+
+            <div class="settings-group settings-links">
+              <button type="button" id="privacyButton">
+                <span class="setting-icon"><svg><use href="#i-shield"></use></svg></span>
+                <span class="setting-copy"><strong>Privacy policy</strong><small>How your files stay yours</small></span>
+                <svg class="row-chev"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button type="button" id="permissionsButton">
+                <span class="setting-icon"><svg><use href="#i-key"></use></svg></span>
+                <span class="setting-copy"><strong>Permissions</strong><small>What SwipeClean can access</small></span>
+                <svg class="row-chev"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button type="button" id="resetDemoButton">
+                <span class="setting-icon"><svg><use href="#i-refresh"></use></svg></span>
+                <span class="setting-copy"><strong>Reset demo library</strong><small>Bring back the sample files</small></span>
+                <svg class="row-chev"><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+
+            <p class="made-with">Made for calm, uncluttered phones.<br><span>No ads. No analytics. No nonsense.</span></p>
+          </div>
+        </section>
+
+        <!-- Permission sheet -->
+        <section class="sheet" id="permissionSheet" hidden aria-label="Folder access">
+          <div class="sheet-grabber"></div>
+          <div class="sheet-head">
+            <span class="sheet-icon"><svg><use href="#i-folder"></use></svg></span>
+            <div>
+              <h2>Choose a folder</h2>
+              <p>Pick any existing folder. No new folder required.</p>
+            </div>
+            <button class="mini-icon sheet-close" type="button" aria-label="Close"><svg><use href="#i-close"></use></svg></button>
+          </div>
+          <div class="permission-current">
+            <span class="perm-dot"></span>
+            <div>
+              <strong id="permissionFolder">Demo library</strong>
+              <span id="permissionPath">Sample files only</span>
+            </div>
+            <span class="access-badge">Read-only</span>
+          </div>
+          <ul class="permission-list">
+            <li><span class="perm-check"><svg><use href="#i-check"></use></svg></span><div><strong>Photos, videos &amp; screenshots</strong><small>JPG, PNG, HEIC, MP4 and more</small></div></li>
+            <li><span class="perm-check"><svg><use href="#i-check"></use></svg></span><div><strong>PDFs, docs &amp; downloads</strong><small>PDF, DOCX, XLSX, TXT, ZIP and more</small></div></li>
+            <li><span class="perm-check"><svg><use href="#i-check"></use></svg></span><div><strong>Every file type, one safe picker</strong><small>Android SAF grants only your chosen folder</small></div></li>
+          </ul>
+          <div class="saf-note">
+            <svg><use href="#i-shield"></use></svg>
+            <span><strong>No broad “all files” permission.</strong> SwipeClean reads only what you select, and nothing is uploaded.</span>
+          </div>
+          <div class="sheet-actions">
+            <button class="primary-button" id="chooseFolderButton" type="button"><svg><use href="#i-folder"></use></svg>Select folder</button>
+            <button class="ghost-button" id="useDemoButton" type="button">Use demo library</button>
+          </div>
+        </section>
+
+        <!-- Open with sheet -->
+        <section class="sheet" id="openWithSheet" hidden aria-label="Open file with">
+          <div class="sheet-grabber"></div>
+          <div class="sheet-head">
+            <span class="sheet-icon" id="openWithIcon"><svg><use href="#i-photo"></use></svg></span>
+            <div>
+              <h2 id="openWithTitle">Open with</h2>
+              <p id="openWithSubtitle">Choose an app for this file</p>
+            </div>
+            <button class="mini-icon sheet-close" type="button" aria-label="Close"><svg><use href="#i-close"></use></svg></button>
+          </div>
+          <div class="app-options" id="appOptions"></div>
+          <button class="share-row" id="shareFileButton" type="button"><svg><use href="#i-share"></use></svg><span><strong>Share to another app</strong><small>Uses your Android share sheet</small></span><svg class="row-chev"><use href="#i-chevron-right"></use></svg></button>
+          <button class="download-row" id="downloadFileButton" type="button"><svg><use href="#i-download"></use></svg>Download a copy</button>
+        </section>
+
+        <!-- Privacy modal -->
+        <section class="modal" id="privacyModal" hidden aria-label="Privacy policy">
+          <div class="modal-card privacy-card">
+            <header class="modal-head">
+              <span class="modal-icon"><svg><use href="#i-shield"></use></svg></span>
+              <div><h2>Privacy policy</h2><p>Last updated November 29, 2026</p></div>
+              <button class="mini-icon" id="closePrivacy" type="button" aria-label="Close"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <div class="modal-scroll">
+              <p class="privacy-intro">The short version: your files never leave your phone.</p>
+              <h3>1. On-device only</h3>
+              <p>SwipeClean runs entirely on your device. File names, thumbnails, metadata and decisions are processed locally. We do not upload, copy or transmit your files to any server.</p>
+              <h3>2. Folder access</h3>
+              <p>We use Android's Storage Access Framework (SAF) to read only the folder you explicitly choose. We do not request broad “all files access.” You can revoke access at any time by choosing another folder or clearing app data.</p>
+              <h3>3. What we store</h3>
+              <p>Your theme choice, auto-delete preference, review progress and trash list are stored locally in app storage. They are never sent anywhere. Demo files are bundled with the app and are not real personal data.</p>
+              <h3>4. Trash &amp; deletion</h3>
+              <p>Files moved to trash stay on your device. Auto-delete is off by default. When you enable it, items are permanently removed 14 days after they are trashed. “Delete forever” and “Empty trash” remove items immediately.</p>
+              <h3>5. Permissions</h3>
+              <p>Photo, video, document and download access is provided through the system folder picker. SwipeClean only reads files inside the folder you select. No contacts, location, microphone or camera access is requested.</p>
+              <h3>6. No tracking</h3>
+              <p>No analytics, advertising IDs, crash trackers or third-party SDKs are included. There is nothing to opt out of.</p>
+              <h3>7. Contact</h3>
+              <p>Questions? Write to <strong>privacy@swipeclean.app</strong>. This demo policy describes the app's local-first design.</p>
+            </div>
+            <button class="primary-button modal-close-button" id="privacyGotIt" type="button">Got it</button>
+          </div>
+        </section>
+
+        <!-- Confirm modal -->
+        <section class="modal" id="confirmModal" hidden aria-label="Confirm action">
+          <div class="modal-card confirm-card">
+            <span class="confirm-icon" id="confirmIcon"><svg><use href="#i-trash"></use></svg></span>
+            <h2 id="confirmTitle">Delete forever?</h2>
+            <p id="confirmText">This file will be permanently removed from your device.</p>
+            <div class="confirm-actions">
+              <button class="ghost-button" id="confirmCancel" type="button">Cancel</button>
+              <button class="danger-button" id="confirmOk" type="button">Delete</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading overlay -->
+        <div class="loading" id="loadingOverlay" hidden>
+          <div class="loading-orb"><span></span></div>
+          <strong id="loadingTitle">Scanning folder…</strong>
+          <p id="loadingText">Reading your files on-device</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="folderInput" webkitdirectory multiple hidden>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7m3 0-.7 12.1c0 .5-.4.9-.9.9H7.6c-.5 0-.9-.4-.9-.9L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.1 13.3c.1-.4.1-.9.1-1.3s0-.9-.1-1.3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.2-1.3L14 3h-4l-.4 2.4c-.8.3-1.5.8-2.2 1.3l-2.4-1-2 3.4 2 1.6c-.1.4-.1.9-.1 1.3s0 .9.1 1.3l-2 1.6 2 3.4 2.4-1c.7.6 1.4 1 2.2 1.3L10 21h4l.4-2.4c.8-.3 1.5-.8 2.2-1.3l2.4 1 2-3.4-1.9-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2h6a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 6.6M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.5 8.5 0 1 0 11.4 11.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.6 7 9.5 4.1-1.9 7-5.1 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="m5.5 17 4.2-4.3 3.2 3.1 2.4-2.3 3.2 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1-1.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 3.5v5h5M8.5 12h7M8.5 15.5h7M8.5 19h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 11 8-8m-3 3 2 2m-5 1 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2 9A7 7 0 0 0 6 7.5L4 12m16 0-2 4.5A7 7 0 0 1 5.8 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 14v-4m4 8V6m4 13V5m4 10V9m4 3v-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1-1.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 4v2m0 2v2m0 2v2m0 2v2m0 2v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4 15.3 4 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8c0 5.5-8 10.4-8 10.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="app.js"></script>
+</body>
+</html>

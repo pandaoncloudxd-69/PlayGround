@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#09041a"/>
+      <stop offset=".45" stop-color="#271051"/>
+      <stop offset=".72" stop-color="#7c246f"/>
+      <stop offset="1" stop-color="#ff7a68"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffedb5"/>
+      <stop offset=".55" stop-color="#ffca75"/>
+      <stop offset="1" stop-color="#ff8c65" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17102f"/>
+      <stop offset="1" stop-color="#08050f"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d1748"/>
+      <stop offset="1" stop-color="#0b0717"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b1f52"/>
+      <stop offset="1" stop-color="#090512"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="675" cy="300" r="170" fill="url(#moon)" filter="url(#blur)"/>
+  <circle cx="675" cy="300" r="62" fill="#ffe9b2"/>
+  <g opacity=".15" fill="#ffd7c2">
+    <ellipse cx="210" cy="260" rx="160" ry="17"/>
+    <ellipse cx="480" cy="390" rx="120" ry="12"/>
+    <ellipse cx="710" cy="490" rx="150" ry="14"/>
+  </g>
+  <g fill="url(#b1)">
+    <rect x="0" y="560" width="115" height="500"/>
+    <rect x="130" y="640" width="80" height="420"/>
+    <rect x="228" y="530" width="132" height="530"/>
+    <rect x="380" y="680" width="95" height="380"/>
+    <rect x="490" y="585" width="116" height="475"/>
+    <rect x="620" y="650" width="76" height="410"/>
+    <rect x="710" y="505" width="130" height="555"/>
+    <rect x="850" y="610" width="50" height="450"/>
+  </g>
+  <g fill="url(#b2)">
+    <rect x="43" y="690" width="93" height="370"/>
+    <rect x="248" y="720" width="90" height="340"/>
+    <rect x="502" y="750" width="90" height="310"/>
+    <rect x="732" y="670" width="88" height="390"/>
+  </g>
+  <g fill="#ffd175">
+    <g opacity=".85">
+      <rect x="150" y="672" width="10" height="13"/><rect x="172" y="672" width="10" height="13"/>
+      <rect x="150" y="703" width="10" height="13"/><rect x="194" y="703" width="10" height="13"/>
+      <rect x="256" y="580" width="13" height="16"/><rect x="286" y="580" width="13" height="16"/>
+      <rect x="316" y="580" width="13" height="16"/><rect x="256" y="620" width="13" height="16"/>
+      <rect x="316" y="620" width="13" height="16"/><rect x="286" y="660" width="13" height="16"/>
+      <rect x="516" y="630" width="11" height="14"/><rect x="548" y="630" width="11" height="14"/>
+      <rect x="580" y="630" width="11" height="14"/><rect x="548" y="670" width="11" height="14"/>
+      <rect x="740" y="550" width="14" height="18"/><rect x="775" y="550" width="14" height="18"/>
+      <rect x="810" y="550" width="14" height="18"/><rect x="740" y="595" width="14" height="18"/>
+      <rect x="810" y="595" width="14" height="18"/><rect x="775" y="640" width="14" height="18"/>
+    </g>
+    <g fill="#ff7897" opacity=".65">
+      <rect x="398" y="730" width="10" height="12"/><rect x="430" y="730" width="10" height="12"/>
+      <rect x="430" y="765" width="10" height="12"/><rect x="640" y="700" width="10" height="12"/>
+      <rect x="664" y="740" width="10" height="12"/>
+    </g>
+  </g>
+  <path d="M0 1010h900v190H0Z" fill="url(#road)"/>
+  <path d="M391 1010h118l36 190H355Z" fill="#1a0f2a" opacity=".8"/>
+  <g fill="#ffb85c" opacity=".4">
+    <path d="M224 1010h24l-42 190h-29Z"/>
+    <path d="M667 1010h21l52 190h-34Z"/>
+  </g>
+  <path d="M0 1080c106-28 198-18 286 11 99 33 185 35 275 7 124-39 218-23 339 14" fill="none" stroke="#ff6b91" stroke-width="8" opacity=".18"/>
+  <g fill="#ffcf8b" opacity=".5">
+    <circle cx="130" cy="940" r="1.6"/><circle cx="390" cy="880" r="1.4"/><circle cx="530" cy="980" r="1.8"/>
+    <circle cx="740" cy="900" r="1.3"/><circle cx="820" cy="1070" r="1.6"/>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".55"/>
+</svg>

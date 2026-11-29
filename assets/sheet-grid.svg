@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132b26"/>
+      <stop offset=".55" stop-color="#1e5345"/>
+      <stop offset="1" stop-color="#63a978"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8ffe8"/>
+      <stop offset="1" stop-color="#8df0be"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#04100b" flood-opacity=".5"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".1"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <g opacity=".15" fill="none" stroke="#caffdf" stroke-width="1">
+    <path d="M0 240h900M0 400h900M0 560h900M0 720h900M0 880h900M0 1040h900"/>
+    <path d="M120 0v1200M280 0v1200M440 0v1200M600 0v1200M760 0v1200"/>
+  </g>
+  <g transform="translate(76 150) rotate(-2 374 460)" filter="url(#shadow)">
+    <rect width="748" height="900" rx="8" fill="#fbfdf8"/>
+    <rect width="748" height="62" fill="url(#head)"/>
+    <circle cx="36" cy="31" r="7" fill="#44b273"/><circle cx="58" cy="31" r="7" fill="#ffc857"/><circle cx="80" cy="31" r="7" fill="#ff6d7d"/>
+    <text x="118" y="36" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#163c2c">budget_2027.xlsx</text>
+    <g font-family="Arial, sans-serif" font-size="10">
+      <rect x="0" y="62" width="748" height="42" fill="#e3f6e9"/>
+      <text x="26" y="88" font-weight="700" fill="#2a4a3a">CATEGORY</text>
+      <text x="270" y="88" font-weight="700" fill="#2a4a3a">JAN</text>
+      <text x="390" y="88" font-weight="700" fill="#2a4a3a">FEB</text>
+      <text x="510" y="88" font-weight="700" fill="#2a4a3a">MAR</text>
+      <text x="630" y="88" font-weight="700" fill="#2a4a3a">TOTAL</text>
+      <g fill="#3c5d4e">
+        <text x="26" y="134">Rent</text><text x="270" y="134">2,400</text><text x="390" y="134">2,400</text><text x="510" y="134">2,400</text><text x="630" y="134">7,200</text>
+        <text x="26" y="180">Groceries</text><text x="270" y="180">620</text><text x="390" y="180">580</text><text x="510" y="180">640</text><text x="630" y="180">1,840</text>
+        <text x="26" y="226">Transport</text><text x="270" y="226">180</text><text x="390" y="226">210</text><text x="510" y="226">195</text><text x="630" y="226">585</text>
+        <text x="26" y="272">Subscriptions</text><text x="270" y="272">96</text><text x="390" y="272">96</text><text x="510" y="272">96</text><text x="630" y="272">288</text>
+        <text x="26" y="318">Travel</text><text x="270" y="318">—</text><text x="390" y="318">840</text><text x="510" y="318">—</text><text x="630" y="318">840</text>
+        <text x="26" y="364">Savings</text><text x="270" y="364">1,000</text><text x="390" y="364">1,000</text><text x="510" y="364">1,000</text><text x="630" y="364">3,000</text>
+      </g>
+      <g stroke="#e2eee7" stroke-width="1">
+        <path d="M0 104h748M0 152h748M0 198h748M0 244h748M0 290h748M0 336h748M0 382h748"/>
+        <path d="M250 62v420M370 62v420M490 62v420M610 62v420"/>
+      </g>
+    </g>
+    <g transform="translate(0 440)">
+      <rect width="748" height="300" fill="#f4fbf6"/>
+      <text x="26" y="34" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#2a4a3a">MONTHLY OVERVIEW</text>
+      <g fill="#5bbf86">
+        <rect x="48" y="180" width="52" height="90" rx="6"/>
+        <rect x="132" y="150" width="52" height="120" rx="6"/>
+        <rect x="216" y="196" width="52" height="74" rx="6"/>
+        <rect x="300" y="128" width="52" height="142" rx="6"/>
+        <rect x="384" y="166" width="52" height="104" rx="6"/>
+        <rect x="468" y="112" width="52" height="158" rx="6"/>
+        <rect x="552" y="142" width="52" height="128" rx="6"/>
+        <rect x="636" y="94" width="52" height="176" rx="6"/>
+      </g>
+      <g fill="#8ab79a" font-family="Arial, sans-serif" font-size="8">
+        <text x="58" y="288">JAN</text><text x="142" y="288">FEB</text><text x="226" y="288">MAR</text><text x="310" y="288">APR</text>
+        <text x="394" y="288">MAY</text><text x="478" y="288">JUN</text><text x="562" y="288">JUL</text><text x="646" y="288">AUG</text>
+      </g>
+    </g>
+    <g transform="translate(0 760)">
+      <rect width="748" height="140" fill="#163c2c"/>
+      <text x="30" y="48" font-family="Arial, sans-serif" font-size="11" letter-spacing="2" fill="#9de7bc">TOTAL SAVED THIS YEAR</text>
+      <text x="30" y="102" font-family="Arial, sans-serif" font-size="44" font-weight="900" fill="#e8ffef">$14,753</text>
+      <text x="600" y="102" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#9de7bc">+12.4%</text>
+    </g>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".4"/>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7efe3"/>
+      <stop offset=".52" stop-color="#ead7c0"/>
+      <stop offset="1" stop-color="#d8b793"/>
+    </linearGradient>
+    <linearGradient id="blob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a63"/>
+      <stop offset=".48" stop-color="#f04f75"/>
+      <stop offset="1" stop-color="#8b3ff1"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb44d"/>
+      <stop offset="1" stop-color="#ff5f9e"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#3c2032" flood-opacity=".35"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".1"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <g opacity=".6" fill="none" stroke="#b89373" stroke-width="1">
+    <path d="M-40 1060c220-130 410-90 570-180s260-50 430 60"/>
+    <path d="M-30 1100c220-130 410-90 570-180s260-50 430 60"/>
+    <path d="M-20 1140c220-130 410-90 570-180s260-50 430 60"/>
+  </g>
+  <g transform="translate(92 92) rotate(-3 360 500)" filter="url(#shadow)">
+    <rect width="716" height="1016" rx="8" fill="#fffaf1"/>
+    <rect x="0" y="0" width="716" height="1016" rx="8" fill="none" stroke="#d9c3a9"/>
+    <circle cx="620" cy="130" r="180" fill="url(#blob)" opacity=".92"/>
+    <circle cx="600" cy="160" r="108" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>
+    <path d="M480 360c50-80 154-101 230-49 55 38 77 102 57 163-21 65-89 112-159 105-94-10-168-127-128-219Z" fill="#ffc96b" opacity=".9"/>
+    <text x="48" y="76" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#8b5f45">NORTHSTAR STUDIO · INTERNAL</text>
+    <text x="48" y="214" font-family="Arial, sans-serif" font-size="62" font-weight="900" letter-spacing="-3" fill="#2d1838">Q4</text>
+    <text x="48" y="276" font-family="Arial, sans-serif" font-size="62" font-weight="900" letter-spacing="-3" fill="#2d1838">PRODUCT</text>
+    <text x="48" y="338" font-family="Arial, sans-serif" font-size="62" font-weight="900" letter-spacing="-3" fill="#2d1838">BRIEF</text>
+    <rect x="48" y="374" width="228" height="10" rx="5" fill="url(#stripe)"/>
+    <text x="48" y="430" font-family="Arial, sans-serif" font-size="14" fill="#8d6b5a">Strategy, roadmap and launch plan</text>
+    <text x="48" y="454" font-family="Arial, sans-serif" font-size="14" fill="#8d6b5a">for the winter release cycle.</text>
+    <g transform="translate(48 526)">
+      <rect width="620" height="1" fill="#d7c2ad"/>
+      <text x="0" y="34" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#a4836b">INSIDE</text>
+      <text x="0" y="68" font-family="Arial, sans-serif" font-size="16" fill="#3d2844">01 · Market signals</text>
+      <text x="0" y="96" font-family="Arial, sans-serif" font-size="16" fill="#3d2844">02 · Product principles</text>
+      <text x="0" y="124" font-family="Arial, sans-serif" font-size="16" fill="#3d2844">03 · Roadmap &amp; owners</text>
+      <text x="0" y="152" font-family="Arial, sans-serif" font-size="16" fill="#3d2844">04 · Success metrics</text>
+    </g>
+    <g transform="translate(48 760)">
+      <circle cx="32" cy="32" r="32" fill="#2d1838"/>
+      <text x="16" y="38" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#ffcf79">NS</text>
+      <text x="82" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#2d1838">Prepared by Product Ops</text>
+      <text x="82" y="45" font-family="Arial, sans-serif" font-size="11" fill="#9b7e6b">November 2026 · v3.2</text>
+    </g>
+    <rect x="48" y="864" width="620" height="64" rx="10" fill="#2d1838"/>
+    <text x="70" y="902" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#ffcf79">CONFIDENTIAL · DO NOT DISTRIBUTE</text>
+    <text x="48" y="980" font-family="Arial, sans-serif" font-size="9" fill="#b2937b">Page 01 / 18</text>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".45"/>
+</svg>

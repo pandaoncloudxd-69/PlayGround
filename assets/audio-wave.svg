@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e2434"/>
+      <stop offset=".5" stop-color="#144f56"/>
+      <stop offset="1" stop-color="#4f7c61"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6bf2c2"/>
+      <stop offset=".46" stop-color="#ffce6b"/>
+      <stop offset="1" stop-color="#ff6d8e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#5ef0c0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#5ef0c0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <circle cx="450" cy="600" r="360" fill="url(#glow)"/>
+  <g opacity=".3" fill="none" stroke="#8ae6c6" stroke-width="1">
+    <circle cx="450" cy="600" r="250"/>
+    <circle cx="450" cy="600" r="320"/>
+    <circle cx="450" cy="600" r="390"/>
+  </g>
+  <g transform="translate(0 600)" fill="url(#wave)">
+    <rect x="60" y="-15" width="10" height="30" rx="5"/>
+    <rect x="84" y="-32" width="10" height="64" rx="5"/>
+    <rect x="108" y="-54" width="10" height="108" rx="5"/>
+    <rect x="132" y="-24" width="10" height="48" rx="5"/>
+    <rect x="156" y="-76" width="10" height="152" rx="5"/>
+    <rect x="180" y="-42" width="10" height="84" rx="5"/>
+    <rect x="204" y="-110" width="10" height="220" rx="5"/>
+    <rect x="228" y="-66" width="10" height="132" rx="5"/>
+    <rect x="252" y="-142" width="10" height="284" rx="5"/>
+    <rect x="276" y="-94" width="10" height="188" rx="5"/>
+    <rect x="300" y="-50" width="10" height="100" rx="5"/>
+    <rect x="324" y="-170" width="10" height="340" rx="5"/>
+    <rect x="348" y="-104" width="10" height="208" rx="5"/>
+    <rect x="372" y="-196" width="10" height="392" rx="5"/>
+    <rect x="396" y="-132" width="10" height="264" rx="5"/>
+    <rect x="420" y="-228" width="10" height="456" rx="5"/>
+    <rect x="444" y="-150" width="10" height="300" rx="5"/>
+    <rect x="468" y="-210" width="10" height="420" rx="5"/>
+    <rect x="492" y="-118" width="10" height="236" rx="5"/>
+    <rect x="516" y="-174" width="10" height="348" rx="5"/>
+    <rect x="540" y="-86" width="10" height="172" rx="5"/>
+    <rect x="564" y="-146" width="10" height="292" rx="5"/>
+    <rect x="588" y="-64" width="10" height="128" rx="5"/>
+    <rect x="612" y="-108" width="10" height="216" rx="5"/>
+    <rect x="636" y="-44" width="10" height="88" rx="5"/>
+    <rect x="660" y="-76" width="10" height="152" rx="5"/>
+    <rect x="684" y="-30" width="10" height="60" rx="5"/>
+    <rect x="708" y="-54" width="10" height="108" rx="5"/>
+    <rect x="732" y="-20" width="10" height="40" rx="5"/>
+    <rect x="756" y="-36" width="10" height="72" rx="5"/>
+    <rect x="780" y="-14" width="10" height="28" rx="5"/>
+    <rect x="804" y="-24" width="10" height="48" rx="5"/>
+    <rect x="828" y="-10" width="10" height="20" rx="5"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#d8fff2">
+    <text x="48" y="92" font-size="11" font-weight="700" letter-spacing="2">VOICE MEMO</text>
+    <text x="48" y="1120" font-size="11" fill="#a8d9c6">00:42 · M4A · RECORDED NOV 15</text>
+  </g>
+  <g transform="translate(760 1030)">
+    <circle r="42" fill="#0d1b22" opacity=".5"/>
+    <circle r="32" fill="#6bf2c2"/>
+    <path d="M-9-15v30l26-15Z" fill="#08221a"/>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".45"/>
+</svg>

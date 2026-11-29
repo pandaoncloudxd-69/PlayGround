@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24112f"/>
+      <stop offset=".46" stop-color="#6d1e51"/>
+      <stop offset="1" stop-color="#f06b73"/>
+    </linearGradient>
+    <radialGradient id="petal" cx=".32" cy=".25" r=".8">
+      <stop offset="0" stop-color="#ffe1d0"/>
+      <stop offset=".28" stop-color="#ff9d99"/>
+      <stop offset=".7" stop-color="#f04e76"/>
+      <stop offset="1" stop-color="#a7195d"/>
+    </radialGradient>
+    <radialGradient id="petal2" cx=".35" cy=".2" r=".85">
+      <stop offset="0" stop-color="#fff0cf"/>
+      <stop offset=".35" stop-color="#ffbd82"/>
+      <stop offset=".78" stop-color="#ff6d67"/>
+      <stop offset="1" stop-color="#c3235e"/>
+    </radialGradient>
+    <radialGradient id="center" cx=".4" cy=".35" r=".6">
+      <stop offset="0" stop-color="#fff4a3"/>
+      <stop offset=".55" stop-color="#ffc73e"/>
+      <stop offset="1" stop-color="#d76d1e"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <g filter="url(#soft)" opacity=".7">
+    <circle cx="720" cy="260" r="230" fill="#ff9a6c" opacity=".42"/>
+    <circle cx="160" cy="960" r="220" fill="#9d38a9" opacity=".38"/>
+  </g>
+  <g transform="translate(450 620) rotate(-9)">
+    <path d="M0 20C-60-170-34-390 12-510c37 123 60 338 0 530Z" fill="url(#petal2)" opacity=".9"/>
+    <path d="M0 20C-180-92-305-250-330-420c136 70 291 225 342 440Z" fill="url(#petal)"/>
+    <path d="M0 20C160-96 290-242 330-420c-140 66-297 218-352 440Z" fill="url(#petal2)"/>
+    <path d="M0 20C-250 22-405 118-470 232c150 30 352-18 478-212Z" fill="url(#petal)"/>
+    <path d="M0 20C240 20 410 105 484 232c-162 37-365-12-497-212Z" fill="url(#petal2)"/>
+    <path d="M0 20C-155 132-213 284-202 414c123-62 232-216 217-394Z" fill="url(#petal)"/>
+    <path d="M0 20C157 142 220 289 208 414c-129-63-241-215-221-394Z" fill="url(#petal2)"/>
+    <circle cx="0" cy="0" r="118" fill="url(#center)"/>
+    <g fill="#8d4314" opacity=".62">
+      <circle cx="-31" cy="-38" r="5"/><circle cx="22" cy="-54" r="4"/><circle cx="52" cy="-7" r="5"/>
+      <circle cx="-60" cy="18" r="4"/><circle cx="-6" cy="40" r="5"/><circle cx="43" cy="39" r="4"/>
+      <circle cx="-38" cy="61" r="3.5"/><circle cx="68" cy="66" r="3.5"/><circle cx="-72" cy="-23" r="3"/>
+    </g>
+    <g fill="#fff7c6" opacity=".55">
+      <circle cx="-14" cy="-15" r="4"/><circle cx="34" cy="-24" r="3"/><circle cx="-34" cy="28" r="3"/>
+      <circle cx="14" cy="12" r="4"/><circle cx="58" cy="10" r="2.5"/>
+    </g>
+  </g>
+  <g fill="#ffcfae" opacity=".35">
+    <circle cx="155" cy="250" r="2.2"/><circle cx="255" cy="185" r="1.4"/><circle cx="730" cy="945" r="2"/>
+    <circle cx="805" cy="860" r="1.5"/><circle cx="655" cy="1060" r="1.8"/><circle cx="90" cy="1090" r="1.4"/>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".5"/>
+</svg>
